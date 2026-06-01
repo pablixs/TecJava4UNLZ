@@ -1,45 +1,44 @@
 @model AlquilerCanchas.Models.Cancha
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalles";
 }
 
-<h1>Details</h1>
+<h1>Detalles de la cancha</h1>
+<hr />
 
 <div>
-    <h4>Cancha</h4>
-    <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nombre)
+            Nombre de la cancha:
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Nombre)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Descripcion)
+           Descripcion:
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Descripcion)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PrecioHora)
+            Precio por hora:
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.PrecioHora)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Activa)
+            Activa
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Activa)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Reservas)
+            Reservas
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Reservas)
@@ -47,6 +46,7 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <br />
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-outline-primary"> Editar </a> |
+    <a asp-action="Index" class="btn btn-outline-primary"> Volver a la lista </a>
 </div>

@@ -1,18 +1,16 @@
 @model AlquilerCanchas.Models.Reserva
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Eliminar";
 }
 
-<h1>Delete</h1>
+<h1>¿Desea eliminar esta reserva?</h1>
+<hr />
 
-<h3>Are you sure you want to delete this?</h3>
 <div>
-    <h4>AlquilerCanchas.Models.Reserva</h4>
-    <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FechaHoraInicio)
+           Fecha y hoora del partido: 
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.FechaHoraInicio)
@@ -20,7 +18,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DuracionHoras)
+           Cantidad de horas del partido: 
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.DuracionHoras)
@@ -36,7 +34,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CanchaId)
+           Cancha ID
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.CanchaId)
@@ -44,10 +42,10 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Cancha)
+           Nombre de la cancha
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Cancha)
+            @Html.DisplayFor(model => model.Cancha.Nombre)
         </dd>
     </dl>
     <dl class="row">
@@ -58,9 +56,13 @@
             @Html.DisplayFor(model => model.UsuarioId)
         </dd>
     </dl>
+</div>
+
+<div>
+    <br /> 
     <form asp-action="Delete">
         <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
+        <input type="submit" value="Delete" class="btn btn-outline-danger" /> |
+        <a asp-action="Index" class="btn btn-outline-primary">Volver a la lista</a>
     </form>
 </div>

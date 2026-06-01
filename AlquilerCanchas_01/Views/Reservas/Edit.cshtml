@@ -1,12 +1,11 @@
 @model AlquilerCanchas.Models.Reserva
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar";
 }
 
-<h1>Edit</h1>
+<h1>Editar reserva</h1>
 
-<h4>Reserva</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -14,31 +13,35 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
             <div class="form-group">
-                <label asp-for="FechaHoraInicio" class="control-label"></label>
+                <label class="control-label">Hora y fecha del partido</label>
                 <input asp-for="FechaHoraInicio" class="form-control" />
                 <span asp-validation-for="FechaHoraInicio" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="DuracionHoras" class="control-label"></label>
+                <br />
+                <label class="control-label">Cantidad de horas</label>
                 <input asp-for="DuracionHoras" class="form-control" />
                 <span asp-validation-for="DuracionHoras" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="CanchaId" class="control-label"></label>
+                <br />
+                <label class="control-label">Nombre de la cancha</label>
                 <select asp-for="CanchaId" class="form-control" asp-items="ViewBag.Canchas">
-                    <option value="">-- Seleccionar cancha --</option>
+                <option value="">-- Seleccionar cancha --</option>
                 </select>
                 <span asp-validation-for="CanchaId" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <br/ >
+                <input type="submit" value="Guardar cambios" class="btn btn-success" />
             </div>
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <br/ >
+    <a asp-action="Index" class="btn btn-outline-primary"> Volver a la lista </a>
 </div>
 
 @section Scripts {
