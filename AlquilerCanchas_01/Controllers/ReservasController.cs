@@ -31,6 +31,7 @@ public class ReservasController : Controller
         }
 
         var reserva = await _context.Reservas
+            .Include(r => r.Cancha)
             .FirstOrDefaultAsync(m => m.Id == id);
         if (reserva == null)
         {
