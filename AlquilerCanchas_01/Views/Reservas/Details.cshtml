@@ -1,0 +1,59 @@
+@model AlquilerCanchas.Models.Reserva
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<h1>Detalles de la reserva</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Fecha y hora de inicio del partido:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FechaHoraInicio)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            Cantidad de horas del partido:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DuracionHoras)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            Estado:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            Cancha ID:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CanchaId)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            Nombre de la cancha
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Cancha.Nombre)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            Usuario ID
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.UsuarioId)
+        </dd>
+    </dl>
+</div>
+<div>
+    <br/ >
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-outline-primary"> Editar </a> |
+    <a asp-action="Index" class="btn btn-outline-primary"> Volver a la lista </a>
+</div>

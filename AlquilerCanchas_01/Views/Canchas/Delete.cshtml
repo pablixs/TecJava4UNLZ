@@ -1,0 +1,60 @@
+@model AlquilerCanchas.Models.Cancha
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<h1>¿Desea eliminar esta cancha?</h1>
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Nombre de la cancha: 
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Descripcion:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Precio por hora:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PrecioHora)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Activa
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Activa)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+           Reservas
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Reservas)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <br />
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Eliminar" class="btn btn-outline-danger" /> |
+        <a asp-action="Index" class="btn btn-outline-primary"> Volver a la lista </a>
+    </form>
+</div>

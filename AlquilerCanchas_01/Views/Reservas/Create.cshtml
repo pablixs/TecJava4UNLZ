@@ -1,0 +1,48 @@
+@model AlquilerCanchas.Models.Reserva
+
+@{
+    ViewData["Title"] = "Crear reserva";
+}
+
+<h1>Crear una reserva</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-group">
+                <label class="control-label">Fecha y horario para reservar</label>
+                <input asp-for="FechaHoraInicio" class="form-control" />
+                <span asp-validation-for="FechaHoraInicio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <br />
+                <label class="control-label">Cantidad de horas para reservar</label>
+                <input asp-for="DuracionHoras" class="form-control" />
+                <span asp-validation-for="DuracionHoras" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <br />
+                <label class="control-label">Nombre de la cancha</label>
+                <select asp-for="CanchaId" class="form-control" asp-items="ViewBag.Canchas">
+                    <option value="">-- Seleccionar cancha --</option>
+                </select>
+                <span asp-validation-for="CanchaId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <br/ >
+                <input type="submit" value="Reservar" class="btn btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <br/ > 
+    <a asp-action="Index" class="btn btn-outline-primary"> Volver a la lista </a>
+</div>

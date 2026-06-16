@@ -1,0 +1,229 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="home-page">
+
+    <section class="hero-section">
+        <div class="hero-overlay">
+
+            <span class="badge-custom">Sistema de reservas online</span>
+
+            <h1>
+                ⚽ Reservá tu cancha en segundos
+            </h1>
+
+            <p>
+                Menos grupo de WhatsApp y más acción: elegí día, horario y cancha desde una sola plataforma.
+            </p>
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="user-card">
+                    <span>Bienvenido</span>
+                    <strong>@User.Identity?.Name</strong>
+
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <small>Rol: Administrador</small>
+                    }
+                    else
+                    {
+                        <small>Rol: Cliente</small>
+                    }
+                </div>
+            }
+
+            <div class="hero-buttons">
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a asp-controller="Canchas"
+                       asp-action="Index"
+                       class="btn btn-light btn-lg">
+                        Administrar Canchas
+                    </a>
+                }
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a asp-controller="Reservas"
+                       asp-action="Index"
+                       class="btn btn-success btn-lg">
+                        Reservar Cancha
+                    </a>
+
+                    <a asp-controller="Login"
+                       asp-action="Logout"
+                       class="btn btn-outline-light btn-lg">
+                        Cerrar Sesión
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Login"
+                       asp-action="Index"
+                       class="btn btn-success btn-lg">
+                        Iniciar Sesión
+                    </a>
+                }
+            </div>
+
+        </div>
+    </section>
+
+    <section class="features">
+
+        <div class="feature-card">
+            <div class="icon">🏟️</div>
+            <h4>Canchas disponibles</h4>
+            <p>Consultá y administrá las canchas cargadas en el sistema.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📅</div>
+            <h4>Reservas online</h4>
+            <p>Registrá turnos con fecha, horario y duración desde cualquier dispositivo.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🔐</div>
+            <h4>Acceso seguro</h4>
+            <p>Ingreso mediante Google OAuth y control de permisos por roles.</p>
+        </div>
+
+    </section>
+
+</div>
+
+<style>
+    .home-page {
+        padding: 20px 0 50px;
+    }
+
+    .hero-section {
+        min-height: 470px;
+        border-radius: 30px;
+        overflow: hidden;
+        background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .65)), linear-gradient(135deg, #064e3b, #16a34a);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, .25);
+    }
+
+    .hero-overlay {
+        min-height: 470px;
+        padding: 60px 35px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+    .badge-custom {
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .25);
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        margin-bottom: 22px;
+    }
+
+    .hero-overlay h1 {
+        font-size: clamp(36px, 6vw, 68px);
+        font-weight: 900;
+        line-height: 1.05;
+        margin-bottom: 22px;
+    }
+
+    .hero-overlay p {
+        max-width: 780px;
+        font-size: 22px;
+        opacity: .95;
+        margin-bottom: 28px;
+    }
+
+    .user-card {
+        background: rgba(255, 255, 255, .14);
+        border: 1px solid rgba(255, 255, 255, .25);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 16px 26px;
+        margin-bottom: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+        .user-card span {
+            font-size: 14px;
+            opacity: .85;
+        }
+
+        .user-card strong {
+            font-size: 22px;
+        }
+
+        .user-card small {
+            opacity: .9;
+        }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+    }
+
+        .hero-buttons .btn {
+            border-radius: 999px;
+            padding: 12px 26px;
+            font-weight: 700;
+        }
+
+    .features {
+        margin-top: 35px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: 24px;
+        padding: 32px 25px;
+        text-align: center;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, .10);
+        transition: .25s;
+        border: 1px solid #eef2f7;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, .16);
+        }
+
+        .feature-card .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h4 {
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+    @@media (max-width: 768px) {
+        .features {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-overlay {
+            padding: 45px 20px;
+        }
+    }
+</style>

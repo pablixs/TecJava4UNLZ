@@ -1,0 +1,68 @@
+@model AlquilerCanchas.Models.Reserva
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<h1>¿Desea eliminar esta reserva?</h1>
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class = "col-sm-2">
+           Fecha y hoora del partido: 
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FechaHoraInicio)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+           Cantidad de horas del partido: 
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DuracionHoras)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+           Cancha ID
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CanchaId)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+           Nombre de la cancha
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Cancha.Nombre)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.UsuarioId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.UsuarioId)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <br /> 
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-outline-danger" /> |
+        <a asp-action="Index" class="btn btn-outline-primary">Volver a la lista</a>
+    </form>
+</div>
