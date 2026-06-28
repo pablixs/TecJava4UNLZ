@@ -3,6 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using AlquilerCanchas.Models;
 using AlquilerCanchas.Data;
+using Microsoft.AspNetCore.Authorization;
+
+//autorizo solo a administradores a acceder a este controlador, si no es administrador no puede acceder
+[Authorize(Roles = "Administrador")]
 
 public class CanchasController : Controller
 {

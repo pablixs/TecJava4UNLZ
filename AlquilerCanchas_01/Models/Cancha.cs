@@ -14,7 +14,7 @@ namespace AlquilerCanchas.Models
         public string Descripcion { get; set; }
 
         [Required]
-        [Range(0.01, 100000, ErrorMessage = "El precio debe ser mayor a 0")]
+        [Range(0.01, 1000000, ErrorMessage = "El precio debe ser mayor a 0 o menor a 1000000")]
         public decimal PrecioHora { get; set; }
 
         public bool Activa { get; set; } = true;

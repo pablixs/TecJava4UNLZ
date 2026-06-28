@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace AlquilerCanchas.Models
 {
@@ -19,7 +20,8 @@ namespace AlquilerCanchas.Models
         public int CanchaId { get; set; }
         public Cancha Cancha { get; set; }
 
-        // Relación con el usuario (lo completamos cuando agregamos Identity)
+        // Relación con el usuario
         public string? UsuarioId { get; set; }
+        public IdentityUser? Usuario { get; set; }
     }
 }

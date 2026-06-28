@@ -4,58 +4,203 @@
     ViewData["Title"] = "Canchas";
 }
 
-<h1>Listado de canchas</h1>
+<div class="container mt-4">
 
-<p>
-    <a asp-action="Create" class="btn btn-info"> Agregar cancha aquí </a>
-</p>
+    <div class="page-header">
+        <div>
+            <span class="section-badge">Administración</span>
+            <h1><i class="bi bi-trophy-fill me-2"></i>Listado de canchas</h1>
+            <p>Gestioná las canchas disponibles para reservar.</p>
+        </div>
 
-<table class="table">
-    <thead> 
-        <tr>
-            <th>
-                Nombre de la cancha
-            </th>
-            <th>
-                Descripcion
-            </th>
-            <th>
-                Precio por hora
-            </th>
-            <th>
-                Activa
-            </th>
-            <th>
-                Reservas
-            </th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.Nombre)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Descripcion)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.PrecioHora)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Activa)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Reservas)
-            </td>
-            <td>
-                @* //btn-outline-... hace que primero el boton sea trasparente y al pasar el mouse, se ponga del color que menciona ahi 
-                *@
-                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm"> Editar </a> 
-                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm"> Detalle </a> 
-                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm"> Eliminar </a> 
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+        <a asp-action="Create" class="btn btn-success btn-lg">
+            + Agregar cancha
+        </a>
+    </div>
+
+    <div class="card table-card">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table align-middle custom-table">
+                    <thead>
+                        <tr>
+                            <th>Cancha</th>
+                            <th>Descripción</th>
+                            <th>Precio por hora</th>
+                            <th>Estado</th>
+                            <th class="text-end">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="court-name">
+                                        <span class="court-icon">
+                                            <i class="bi bi-trophy-fill"></i>
+                                        </span>
+                                        <strong>@item.Nombre</strong>
+                                    </div>
+                                </td>
+
+                                <td class="text-muted">
+                                    @item.Descripcion
+                                </td>
+
+                                <td>
+                                    <span class="price-badge">
+                                        $ @item.PrecioHora
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (item.Activa)
+                                    {
+                                        <span class="badge bg-success">
+                                            Activa
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Inactiva
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-end">
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-warning btn-sm">
+                                        Detalle
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Eliminar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #064e3b, #198754);
+        color: white;
+        border-radius: 24px;
+        padding: 32px;
+        margin-bottom: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, .18);
+    }
+
+        .page-header h1 {
+            font-weight: 900;
+            margin: 8px 0;
+        }
+
+        .page-header p {
+            margin: 0;
+            opacity: .9;
+            font-size: 18px;
+        }
+
+    .section-badge {
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .25);
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .table-card {
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, .10);
+        overflow: hidden;
+    }
+
+    .custom-table thead {
+        background: #f8f9fa;
+    }
+
+    .custom-table th {
+        color: #495057;
+        font-weight: 800;
+        padding: 18px;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .custom-table td {
+        padding: 18px;
+        vertical-align: middle;
+    }
+
+    .court-name {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .court-icon {
+        background: #e9f7ef;
+        color: #198754;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .price-badge {
+        background: #e9f7ef;
+        color: #0f5132;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-weight: 800;
+    }
+
+    .btn {
+        border-radius: 999px;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+            .page-header .btn {
+                width: 100%;
+            }
+
+        .custom-table td,
+        .custom-table th {
+            white-space: nowrap;
+        }
+    }
+</style>

@@ -4,7 +4,10 @@ using AlquilerCanchas.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
+[Authorize]
 public class ReservasController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -15,14 +18,25 @@ public class ReservasController : Controller
     }
 
     // GET: RESERVAS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
-        return View(await _context.Reservas
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var reservas = _context.Reservas
             .Include(r => r.Cancha)
-            .ToListAsync());
+            .Include(r => r.Usuario)
+            .AsQueryable();
+
+        if (!User.IsInRole("Administrador"))
+        {
+            reservas = reservas.Where(r => r.UsuarioId == userId);
+        }
+
+        return View(await reservas.ToListAsync());
     }
 
     // GET: RESERVAS/Details/5
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -56,8 +70,8 @@ public class ReservasController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("FechaHoraInicio,DuracionHoras,CanchaId")] Reserva reserva)
     {
-
         reserva.Estado = "Pendiente";
+        reserva.UsuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         ModelState.Remove("Estado");
         ModelState.Remove("Cancha");
@@ -65,6 +79,25 @@ public class ReservasController : Controller
 
         if (ModelState.IsValid)
         {
+            var inicioNueva = reserva.FechaHoraInicio;
+            var finNueva = reserva.FechaHoraInicio.AddHours(reserva.DuracionHoras);
+
+            var existeSuperposicion = await _context.Reservas.AnyAsync(r =>
+                r.CanchaId == reserva.CanchaId &&
+                inicioNueva < r.FechaHoraInicio.AddHours(r.DuracionHoras) &&
+                finNueva > r.FechaHoraInicio
+            );
+            //validamos que la cancha no este reservada
+            if (existeSuperposicion)
+            {
+                ModelState.AddModelError("", "La cancha ya está reservada en ese rango horario.");
+
+                ViewBag.Canchas = new SelectList(_context.Canchas.Where(c => c.Activa), "Id", "Nombre");
+                return View(reserva);
+            }
+
+            reserva.UsuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             _context.Add(reserva);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -75,6 +108,7 @@ public class ReservasController : Controller
     }
 
     // GET: RESERVAS/Edit/5
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -96,6 +130,7 @@ public class ReservasController : Controller
     // POST: RESERVAS/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize(Roles = "Administrador")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? id, [Bind("Id,FechaHoraInicio,DuracionHoras,CanchaId")] Reserva reserva)
@@ -135,6 +170,7 @@ public class ReservasController : Controller
     }
 
     // GET: RESERVAS/Delete/5
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -153,6 +189,7 @@ public class ReservasController : Controller
     }
 
     // POST: RESERVAS/Delete/5
+    [Authorize(Roles = "Administrador")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
@@ -167,6 +204,62 @@ public class ReservasController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    //Metodos de cambio de estado de la reserva
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Confirmar(int id)
+    {
+        var reserva = await _context.Reservas.FindAsync(id);
+
+        if (reserva == null)
+        {
+            return NotFound();
+        }
+
+        reserva.Estado = "Confirmada";
+
+        _context.Update(reserva);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Cancelar(int id)
+    {
+        var reserva = await _context.Reservas.FindAsync(id);
+
+        if (reserva == null)
+        {
+            return NotFound();
+        }
+
+        reserva.Estado = "Cancelada";
+
+        _context.Update(reserva);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Finalizar(int id)
+    {
+        var reserva = await _context.Reservas.FindAsync(id);
+
+        if (reserva == null)
+        {
+            return NotFound();
+        }
+
+        reserva.Estado = "Finalizada";
+
+        _context.Update(reserva);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    //metodo para validar si la reserva existe
     private bool ReservaExists(int? id)
     {
         return _context.Reservas.Any(e => e.Id == id);
