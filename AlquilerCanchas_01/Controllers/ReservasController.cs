@@ -20,10 +20,19 @@ public class ReservasController : Controller
     // GET: RESERVAS
     public async Task<IActionResult> Index()
     {
-        return View(await _context.Reservas
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var reservas = _context.Reservas
             .Include(r => r.Cancha)
             .Include(r => r.Usuario)
-            .ToListAsync());
+            .AsQueryable();
+        
+        if (!User.IsInRole("Administrador"))
+        {
+            reservas = reservas.Where(r => r.UsuarioId == userId);
+        }
+
+        return View(await reservas.ToListAsync());
     }
 
     // GET: RESERVAS/Details/5
@@ -62,7 +71,7 @@ public class ReservasController : Controller
     public async Task<IActionResult> Create([Bind("FechaHoraInicio,DuracionHoras,CanchaId")] Reserva reserva)
     {
         reserva.Estado = "Pendiente";
-
+        reserva.UsuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         ModelState.Remove("Estado");
         ModelState.Remove("Cancha");
         ModelState.Remove("UsuarioId");
@@ -191,6 +200,60 @@ public class ReservasController : Controller
         }
 
         await _context.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Confirmar(int id)
+    {
+        var reserva = await _context.Reservas.FindAsync(id);
+
+        if (reserva == null)
+        {
+            return NotFound();
+        }
+
+        reserva.Estado = "Confirmada";
+
+        _context.Update(reserva);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Cancelar(int id)
+    {
+        var reserva = await _context.Reservas.FindAsync(id);
+
+        if (reserva == null)
+        {
+            return NotFound();
+        }
+
+        reserva.Estado = "Cancelada";
+
+        _context.Update(reserva);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Finalizar(int id)
+    {
+        var reserva = await _context.Reservas.FindAsync(id);
+
+        if (reserva == null)
+        {
+            return NotFound();
+        }
+
+        reserva.Estado = "Finalizada";
+
+        _context.Update(reserva);
+        await _context.SaveChangesAsync();
+
         return RedirectToAction(nameof(Index));
     }
 
