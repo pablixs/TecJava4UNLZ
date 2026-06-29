@@ -259,7 +259,7 @@ public class ReservasController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    //metodo para validar si la reserva existe
+    //metodo para validar si la reserva existe.
     private bool ReservaExists(int? id)
     {
         return _context.Reservas.Any(e => e.Id == id);

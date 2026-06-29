@@ -16,7 +16,7 @@ namespace AlquilerCanchas.Models
 
         public string Estado { get; set; } = "Pendiente";
 
-        // Relación con Cancha
+        // Relación con Cancha.
         public int CanchaId { get; set; }
         public Cancha Cancha { get; set; }
 
