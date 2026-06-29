@@ -26,7 +26,7 @@ public class ReservasController : Controller
             .Include(r => r.Cancha)
             .Include(r => r.Usuario)
             .AsQueryable();
-        
+
         if (!User.IsInRole("Administrador"))
         {
             reservas = reservas.Where(r => r.UsuarioId == userId);
@@ -72,6 +72,7 @@ public class ReservasController : Controller
     {
         reserva.Estado = "Pendiente";
         reserva.UsuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         ModelState.Remove("Estado");
         ModelState.Remove("Cancha");
         ModelState.Remove("UsuarioId");
@@ -203,6 +204,8 @@ public class ReservasController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    //Metodos de cambio de estado de la reserva
+
     [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Confirmar(int id)
     {
@@ -256,6 +259,8 @@ public class ReservasController : Controller
 
         return RedirectToAction(nameof(Index));
     }
+
+    //metodo para validar si la reserva existe.
 
     private bool ReservaExists(int? id)
     {
