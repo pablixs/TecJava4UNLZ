@@ -1,7 +1,9 @@
 @model IEnumerable<AlquilerCanchas.Models.Reserva>
 
 @{
+
     ViewData["Title"] = "Reservas";
+
 }
 
 <div class="container mt-4">
@@ -50,9 +52,22 @@
                                 </td>
 
                                 <td>
-                                    <span class="badge bg-warning text-dark">
-                                        @item.Estado
-                                    </span>
+                                    @if (item.Estado == "Pendiente")
+                                    {
+                                        <span class="badge bg-warning text-dark">Pendiente</span>
+                                    }
+                                    else if (item.Estado == "Confirmada")
+                                    {
+                                        <span class="badge bg-success">Confirmada</span>
+                                    }
+                                    else if (item.Estado == "Cancelada")
+                                    {
+                                        <span class="badge bg-danger">Cancelada</span>
+                                    }
+                                    else if (item.Estado == "Finalizada")
+                                    {
+                                        <span class="badge bg-secondary">Finalizada</span>
+                                    }
                                 </td>
 
                                 <td>
@@ -81,6 +96,24 @@
                                            asp-route-id="@item.Id"
                                            class="btn btn-outline-danger btn-sm">
                                             Eliminar
+                                        </a>
+
+                                        <a asp-action="Confirmar"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-outline-success btn-sm">
+                                            Confirmar
+                                        </a>
+
+                                        <a asp-action="Cancelar"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-outline-danger btn-sm">
+                                            Cancelar
+                                        </a>
+
+                                        <a asp-action="Finalizar"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-outline-secondary btn-sm">
+                                            Finalizar
                                         </a>
                                     </td>
                                 }
