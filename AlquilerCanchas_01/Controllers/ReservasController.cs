@@ -18,7 +18,7 @@ public class ReservasController : Controller
     }
 
     // GET: RESERVAS
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? estadoFiltro, DateTime? fechaDesde, DateTime? fechaHasta)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -32,7 +32,28 @@ public class ReservasController : Controller
             reservas = reservas.Where(r => r.UsuarioId == userId);
         }
 
-        return View(await reservas.ToListAsync());
+        // Filtro por estado
+        if (!string.IsNullOrEmpty(estadoFiltro))
+        {
+            reservas = reservas.Where(r => r.Estado == estadoFiltro);
+        }
+
+        // Filtro por rango de fechas
+        if (fechaDesde.HasValue)
+        {
+            reservas = reservas.Where(r => r.FechaHoraInicio >= fechaDesde.Value);
+        }
+        if (fechaHasta.HasValue)
+        {
+            reservas = reservas.Where(r => r.FechaHoraInicio <= fechaHasta.Value.AddDays(1));
+        }
+
+        // Pasar valores al ViewBag para mantener los filtros en la vista
+        ViewBag.EstadoFiltro = estadoFiltro;
+        ViewBag.FechaDesde = fechaDesde?.ToString("yyyy-MM-dd");
+        ViewBag.FechaHasta = fechaHasta?.ToString("yyyy-MM-dd");
+
+        return View(await reservas.OrderByDescending(r => r.FechaHoraInicio).ToListAsync());
     }
 
     // GET: RESERVAS/Details/5

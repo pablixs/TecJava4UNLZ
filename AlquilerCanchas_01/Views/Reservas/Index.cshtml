@@ -18,7 +18,36 @@
             + Reservar cancha
         </a>
     </div>
-
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body">
+            <form method="get" asp-action="Index" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Estado</label>
+                    <select name="estadoFiltro" class="form-select">
+                        <option value="">Todos</option>
+                        <option value="Pendiente" selected="@(ViewBag.EstadoFiltro == "Pendiente" ? "selected" : null)">Pendiente</option>
+                        <option value="Confirmada" selected="@(ViewBag.EstadoFiltro == "Confirmada" ? "selected" : null)">Confirmada</option>
+                        <option value="Cancelada" selected="@(ViewBag.EstadoFiltro == "Cancelada" ? "selected" : null)">Cancelada</option>
+                        <option value="Finalizada" selected="@(ViewBag.EstadoFiltro == "Finalizada" ? "selected" : null)">Finalizada</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Desde</label>
+                    <input type="date" name="fechaDesde" class="form-control" value="@ViewBag.FechaDesde" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Hasta</label>
+                    <input type="date" name="fechaHasta" class="form-control" value="@ViewBag.FechaHasta" />
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-search"></i> Filtrar
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+                </div>
+            </form>
+        </div>
+    </div>
     <div class="card shadow border-0 rounded-4">
         <div class="card-body">
 
